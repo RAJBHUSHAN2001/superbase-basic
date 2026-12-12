@@ -3,11 +3,11 @@ import { useEffect, useState } from 'react'
 import { supabase } from './supabase'
 import './App.css'
 
-// Connect to our Supabase image bucket
+// Connect to the Supabase Storage bucket used for product images.
 const imageFolder = supabase.storage.from('item-images')
 
-// Get the file name from an image URL
-// Used when replacing or deleting an image
+// Extract the stored filename from a public image URL.
+// This filename is needed when replacing or deleting a stored image.
 function getFileName(imageUrl) {
   return imageUrl.split('/').pop()
 }
